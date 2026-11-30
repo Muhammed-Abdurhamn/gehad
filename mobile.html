@@ -763,9 +763,25 @@ body{cursor:auto}
 
   /* ---- sound ---- */
   var ac;
+  function actx(){
+    if(!ac){var C = window.AudioContext||window.webkitAudioContext; if(!C) return null; ac = new C()}
+    if(ac.state === "suspended" && ac.resume) ac.resume();
+    return ac;
+  }
+  /* phones only allow sound once it is started from a tap: unlock on the first touch */
+  function unlockAudio(){
+    try{
+      var c = actx(); if(!c) return;
+      var b = c.createBuffer(1, 1, 22050), s = c.createBufferSource();
+      s.buffer = b; s.connect(c.destination); s.start(0);
+      if(c.state === "running"){["touchstart","touchend","pointerdown","click","keydown"].forEach(function(t){removeEventListener(t, unlockAudio, true)})}
+    }catch(e){}
+  }
+  ["touchstart","touchend","pointerdown","click","keydown"].forEach(function(t){addEventListener(t, unlockAudio, true)});
+  document.addEventListener("visibilitychange", function(){if(!document.hidden && ac && ac.state !== "running" && ac.resume) ac.resume()});
   function beep(f,d){
     try{
-      ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+      actx(); if(!ac) return;
       var o = ac.createOscillator(), g = ac.createGain();
       o.type = "square"; o.frequency.value = f; g.gain.value = .05;
       o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + d);
