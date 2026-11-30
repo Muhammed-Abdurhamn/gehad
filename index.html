@@ -205,6 +205,12 @@ button{font:inherit;cursor:inherit}
 /* ---- fixed 1920x1080 landscape stage (scaled to fit) ---- */
 html,body{background:#07040d}
 #stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;overflow:hidden;background:#000}
+html,body{overscroll-behavior:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#rot{position:fixed;inset:0;z-index:100000;display:none;place-items:center;pointer-events:none;background:rgba(7,4,13,.82);transition:opacity .5s}
+#rot.show{display:grid}#rot.out{opacity:0}
+#rot div{display:grid;justify-items:center;gap:18px;font-family:"Press Start 2P",monospace;font-size:11px;line-height:1.6;color:#ffe14a;text-align:center;letter-spacing:.05em}
+#rot svg{width:64px;height:64px;animation:rotph 1.6s ease-in-out infinite}
+@keyframes rotph{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 #ui{position:absolute;left:0;top:0;width:1280px;height:720px;transform:scale(1.5);transform-origin:0 0;container-type:size;overflow:hidden}
 
 /* ---- services: retro browser poster ---- */
@@ -483,6 +489,7 @@ html,body{background:#07040d}
 </style>
 </head>
 <body>
+<div id="rot" aria-hidden="true"><div><svg viewBox="0 0 24 24" fill="none" stroke="#ffe14a" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>TURN YOUR PHONE<br>SIDEWAYS</div></div>
 <div id="stage"><div id="ui">
 
 <div id="desktop">
@@ -653,9 +660,30 @@ html,body{background:#07040d}
 (function(){
   var $ = function(s){return document.querySelector(s)};
   var ui = $("#ui"), stage = $("#stage");
-  function fit(){stage.style.transform = "translate(-50%,-50%) scale("+Math.min(innerWidth/1920, innerHeight/1080)+")"}
-  fit(); addEventListener("resize", fit);
-  function pt(e){var r = ui.getBoundingClientRect(), k = r.width/1280; return {x:(e.clientX-r.left)/k, y:(e.clientY-r.top)/k}}
+  /* fit the 16:9 stage; on portrait phones turn it sideways so it fills the screen */
+  var ROT = false, SC = 1, rotHint = false;
+  function vsize(){var v = window.visualViewport; return {w: v ? v.width : innerWidth, h: v ? v.height : innerHeight}}
+  function fit(){
+    var v = vsize(), W = v.w, H = v.h;
+    var flat = Math.min(W/1920, H/1080), side = Math.min(W/1080, H/1920);
+    ROT = H > W && W < 900 && side > flat*1.15;
+    SC = ROT ? side : flat;
+    stage.style.width = "1920px"; stage.style.height = "1080px";
+    stage.style.left = (W/2)+"px"; stage.style.top = (H/2)+"px";
+    stage.style.transform = "translate(-50%,-50%)"+(ROT?" rotate(90deg)":"")+" scale("+SC+")";
+    if(ROT && !rotHint){
+      rotHint = true;
+      var r = document.getElementById("rot");
+      if(r){r.classList.add("show"); setTimeout(function(){r.classList.add("out")}, 2200); setTimeout(function(){r.classList.remove("show","out")}, 2800)}
+    }
+  }
+  fit(); addEventListener("resize", fit); addEventListener("orientationchange", function(){setTimeout(fit, 250)});
+  if(window.visualViewport) visualViewport.addEventListener("resize", fit);
+  function pt(e){
+    if(!ROT){var r = ui.getBoundingClientRect(), k = r.width/1280; return {x:(e.clientX-r.left)/k, y:(e.clientY-r.top)/k}}
+    var v = vsize(), dx = e.clientX - v.w/2, dy = e.clientY - v.h/2;
+    return {x:(960 + dy/SC)/1.5, y:(540 - dx/SC)/1.5};
+  }
   var D = $("#desktop"), site = $("#site"), fx = $("#fx"), ctx = fx.getContext("2d");
   var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var z = 10, glitch = 0, running = false, busy = false, dlg = null;
