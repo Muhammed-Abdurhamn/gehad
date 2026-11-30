@@ -495,6 +495,7 @@ html,body{background:#07040d}
 }
 .bts button:nth-child(4){animation-delay:1.25s}
 .bts{width:94%;gap:clamp(6px,1.6cqw,18px)}.bts button{max-width:200px;letter-spacing:.08em;padding:.35em .3em;overflow:hidden;text-overflow:clip}
+.cl-row{display:flex;gap:14px;justify-content:center}.cl-a{text-decoration:none;display:inline-block}.cl-links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}.cl-l{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 4px 10px;border:3px solid #1b1430;border-radius:12px;color:#fff;text-decoration:none;box-shadow:0 4px 0 #1b1430;transition:transform .12s;cursor:inherit}.cl-l:hover{transform:translateY(-3px)}.cl-l:active{transform:translateY(3px);box-shadow:none}.cl-l i{width:30px;height:30px;display:block}.cl-l svg{width:100%;height:100%;display:block}.cl-l b{font-family:"Press Start 2P",monospace;font-weight:normal;font-size:9px;letter-spacing:.04em;text-shadow:1px 1px 0 #1b1430}.cl-l.wa{background:#25d366}.cl-l.in{background:#0a66c2}.cl-l.be{background:#1769ff}
 </style>
 </head>
 <body>
@@ -655,10 +656,15 @@ html,body{background:#07040d}
     <div id="call"><div class="cl-win">
         <div class="sv-bar"><i></i><i></i><i></i><button class="cl-x" id="cx" aria-label="Close"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12" stroke="#2350c8" stroke-width="3"/></svg></button></div>
         <div class="cl-body">
-          <div class="cl-k">&#9742; CALL ME</div>
-          <button class="cl-num" id="cnum">01113723764</button>
-          <button class="sv-btn" id="ccopy">COPY</button>
-          <div class="cl-tip">CLICK THE NUMBER OR COPY</div>
+          <div class="cl-k">&#9742; CONTACT ME</div>
+          <button class="cl-num" id="cnum" aria-label="Copy phone number 01113723764">01113723764</button>
+          <div class="cl-row"><a class="sv-btn cl-a" id="ccall" href="tel:+201113723764">CALL</a><button class="sv-btn" id="ccopy">COPY</button></div>
+          <div class="cl-links">
+            <a class="cl-l wa" href="https://wa.me/201113723764" target="_blank" rel="noopener" aria-label="WhatsApp 01113723764"><i><svg viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z" fill="#fff"/><path d="M9.1 7.6c.3 0 .5 0 .7.5l.8 1.9c.1.3 0 .5-.1.7l-.6.7c-.1.2-.2.4 0 .6.6 1.1 1.7 2.2 2.9 2.8.2.1.4.1.6-.1l.7-.8c.2-.2.4-.3.7-.2l1.9.9c.3.1.4.3.4.5 0 .7-.4 1.5-1 1.8-.7.4-1.7.5-3.6-.3-2.3-1-3.9-3.4-4.1-3.7-.3-.4-1.1-1.6-1.1-2.9 0-1.3.6-2 .9-2.2.2-.2.5-.2.6-.2z" fill="#25d366"/></svg></i><b>WHATSAPP</b></a>
+            <a class="cl-l in" href="https://www.linkedin.com/in/gehad-osman-97b88a24a" target="_blank" rel="noopener" aria-label="LinkedIn"><i><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="3.6" height="11" fill="#fff"/><circle cx="5.3" cy="5.4" r="2.1" fill="#fff"/><path d="M10 9h3.4v1.6c.5-.9 1.7-1.9 3.6-1.9 3.4 0 4 2.2 4 5.1V20h-3.6v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V20H10z" fill="#fff"/></svg></i><b>LINKEDIN</b></a>
+            <a class="cl-l be" href="https://www.behance.net/gehadosman4a1e" target="_blank" rel="noopener" aria-label="Behance"><i><svg viewBox="0 0 24 24"><path d="M2 6h5.6c2.3 0 3.6 1.1 3.6 2.9 0 1.1-.6 1.9-1.5 2.3 1.3.4 2 1.4 2 2.8 0 2.1-1.6 3.4-4 3.4H2zm2.8 2.2v2.5h2.4c.9 0 1.4-.5 1.4-1.3s-.5-1.2-1.4-1.2zm0 4.5v2.8h2.6c1 0 1.6-.5 1.6-1.4s-.6-1.4-1.6-1.4zM15 7h5.4v1.3H15zm2.8 2.4c2.6 0 4.1 1.8 4 4.6h-6c.1 1.3.9 2 2.1 2 .9 0 1.5-.4 1.7-1h2.1c-.4 1.8-1.9 2.8-3.9 2.8-2.6 0-4.2-1.7-4.2-4.2s1.6-4.2 4.2-4.2zm-.1 1.7c-1 0-1.7.6-1.9 1.7h3.7c-.1-1.1-.8-1.7-1.8-1.7z" fill="#fff"/></svg></i><b>BEHANCE</b></a>
+          </div>
+          <div class="cl-tip">TAP THE NUMBER TO COPY IT</div>
         </div>
       </div></div>
   </div>
@@ -1094,7 +1100,8 @@ html,body{background:#07040d}
   function closeCall(){beep(300,.06); $("#call").classList.remove("show")}
   $("#svt").onclick = function(){beep(500,.08); $("#call").classList.add("show")};
   $("#ct").onclick = function(){beep(500,.08); $("#call").classList.add("show")};
-  $("#cnum").onclick = copyNum; $("#ccopy").onclick = copyNum; $("#cx").onclick = closeCall;
+  $("#cnum").onclick = copyNum;
+  [].forEach.call(document.querySelectorAll(".cl-l, #ccall"), function(a){a.addEventListener("click", function(){beep(660,.06)})}); $("#ccopy").onclick = copyNum; $("#cx").onclick = closeCall;
   $("#call").onclick = function(e){if(e.target === this) closeCall()};
   $("#replay").onclick = startWork;
   $("#back").onclick = function(){
